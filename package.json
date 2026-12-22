@@ -1,6 +1,6 @@
 {
   "name": "@b1kt0p/slack-bot",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Slack bot helper",
   "main": "./lib/index.js",
   "files": [
@@ -33,7 +33,6 @@
   },
   "dependencies": {
     "@slack/web-api": "^7.19.0",
-    "claudia-api-builder": "^4.1.2",
     "moment": "^2.31.0"
   }
 }
