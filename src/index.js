@@ -1,4 +1,3 @@
-import url from 'url';
 import https from 'https';
 import moment from 'moment';
 import { WebClient } from '@slack/web-api';
@@ -104,14 +103,15 @@ export default class SlackBot {
 
   updateInteraction(event, reply) {
     return new Promise((resolve, reject) => {
-      const dst = url.parse(event.data.response_url);
+      // WHATWG URL instead of the deprecated url.parse() (DEP0169 on Node 24+).
+      const dst = new URL(event.data.response_url);
 
       const data = `payload=${encodeURIComponent(JSON.stringify(reply))}`;
 
       const options = {
         hostname: dst.hostname,
         port: 443,
-        path: dst.path,
+        path: `${dst.pathname}${dst.search}`,
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
